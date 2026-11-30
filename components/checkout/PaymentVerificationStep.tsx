@@ -5,6 +5,7 @@ import { fireConfetti } from '@/components/checkout/FireConfetti';
 import { useState } from 'react';
 import { PackageCheck, Loader2 } from 'lucide-react';
 import { getIdToken } from '@/utils/auth/auth';
+import { trackEvent } from '@/utils/analytics';
 
 type Props = {
   cart: Cart;
@@ -67,13 +68,20 @@ ${productLines}
       setError('Payment Reference ID is required');
       return;
     }
+    if (!address) {
+      setError('Address is missing!!');
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
 
     try {
       const od: Order = {
-        orderId: 'new-order-1',
+        // IMPORTANT: Generate a unique order ID.
+        // Prefer generating this on your backend.
+        orderId: crypto.randomUUID(),
+
         items: cart.items.map((c): { product: OrderedProduct; qty: number } => ({
           product: {
             productId: c.product.id,
@@ -84,12 +92,14 @@ ${productLines}
           },
           qty: c.qty,
         })),
-        address: address!,
+
+        address: address,
 
         payment: {
           method: paymentMethod,
-          reference: paymentRef,
+          reference: paymentRef.trim(),
         },
+
         priceSummary,
         createdAt: new Date(),
       };
@@ -97,27 +107,43 @@ ${productLines}
       const idToken = await getIdToken();
 
       if (!idToken) {
-        return;
+        setError('Authentication required, please sign-in!!');
+        throw new Error('Authentication required');
       }
 
       const res = await fetch(`${process.env.NEXT_PUBLIC_WORKER_URL}/api/v1/orders`, {
         method: 'POST',
         headers: {
           Accept: 'application/json',
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`,
         },
         body: JSON.stringify(od),
       });
 
-      if (!res.ok) throw new Error('Order creation failed');
+      if (!res.ok) {
+        throw new Error('Order creation failed');
+      }
+
+      // Track only after successful order creation.
+      trackEvent('order_submitted', {
+        currency: 'INR',
+        value: priceSummary.finalPrice,
+        order_id: od.orderId,
+        payment_method: paymentMethod,
+        items: cart.items.map((c) => ({
+          item_id: c.productId,
+          item_name: c.product.name,
+          price: c.product.price,
+          quantity: c.qty,
+        })),
+      });
 
       fireConfetti();
-      clearCart();
       setOrderPlaced(true);
-
-      setTimeout(openWhatsApp, 1200);
+      clearCart();
     } catch (e) {
-      console.log(e);
+      console.error('Order submission error:', e);
       setError('Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
@@ -176,7 +202,8 @@ ${productLines}
             <p className="text-muted">Your payment details have been received successfully.</p>
 
             <p className="text-muted text-sm">
-              Our team will verify your payment and confirm availability shortly via WhatsApp.
+              Our team will verify your payment and confirm availability shortly via WhatsApp. You can see your orders
+              and status under Account / Orders.
             </p>
 
             <button className="ssj-btn w-full" onClick={openWhatsApp}>

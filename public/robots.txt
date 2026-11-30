@@ -2,40 +2,13 @@ User-agent: *
 
 Disallow: /cart
 Disallow: /checkout
-Disallow: /calculator
 Disallow: /wishlist
 Disallow: /account
 Disallow: /address
 Disallow: /order*
 Disallow: /rate*
-Disallow: /qr
-Disallow: /search
-Disallow: /product
-Disallow: /category
 
 Allow: /
 
 Sitemap: https://sapnashrijewellers.in/sitemap/priority.xml
 Sitemap: https://sapnashrijewellers.in/sitemap/products.xml
-
-
-
-# Explicitly invite dedicated AI Crawlers
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-

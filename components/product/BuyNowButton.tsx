@@ -6,6 +6,7 @@ import { ShoppingCart, Loader2 } from 'lucide-react';
 
 import { addToCart } from '@/utils/cart/cart';
 import type { Product } from '@/types/catalog';
+import { trackEvent } from '@/utils/analytics';
 
 interface BuyNowButtonProps {
   product: Product;
@@ -20,6 +21,18 @@ export default function BuyNowButton({ product, className = '' }: BuyNowButtonPr
     if (isProcessing) {
       return;
     }
+    trackEvent('BuyNow', {
+      currency: 'INR',
+      value: product.price,
+      items: [
+        {
+          item_id: product.id,
+          item_name: product.name,
+          price: product.price,
+          quantity: 1,
+        },
+      ],
+    });
 
     try {
       setIsProcessing(true);

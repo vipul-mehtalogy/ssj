@@ -30,7 +30,9 @@
     "weight": 3.5,
     "makingCharges": 50,
     "discount": 3,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -3217,7 +3219,6 @@
     "makingCharges": 50,
     "discount": 0,
     "labels": [
-      "New Arrival",
       "Trending"
     ],
     "HUID": false,
@@ -3549,7 +3550,7 @@
     "makingCharges": 55,
     "discount": 0,
     "labels": [
-      "New Arrival"
+      "Most Loved"
     ],
     "HUID": false,
     "available": true,
@@ -3590,9 +3591,7 @@
     "weight": 5.5,
     "makingCharges": 52,
     "discount": 0,
-    "labels": [
-      "New Arrival"
-    ],
+    "labels": [],
     "HUID": false,
     "available": true,
     "active": true,
@@ -3717,7 +3716,7 @@
     "makingCharges": 55,
     "discount": 0,
     "labels": [
-      "New Arrival"
+      "Most Loved"
     ],
     "HUID": false,
     "available": true,
@@ -5503,7 +5502,7 @@
     "makingCharges": 50,
     "discount": 2,
     "labels": [
-      "New Arrival"
+      "Bestseller"
     ],
     "HUID": false,
     "available": true,
@@ -5545,7 +5544,7 @@
     "makingCharges": 40,
     "discount": 2,
     "labels": [
-      "New Arrival"
+      "Bestseller"
     ],
     "HUID": false,
     "available": true,
@@ -5702,8 +5701,7 @@
     "makingCharges": 43,
     "discount": 3,
     "labels": [
-      "Bestseller",
-      "Trending"
+      "Bestseller"
     ],
     "HUID": false,
     "available": true,
@@ -16575,7 +16573,9 @@
     "weight": 5,
     "makingCharges": 55,
     "discount": 2,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -16614,7 +16614,9 @@
     "weight": 5.5,
     "makingCharges": 55,
     "discount": 3,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -16653,7 +16655,9 @@
     "weight": 5.2,
     "makingCharges": 55,
     "discount": 1,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -16727,7 +16731,9 @@
     "weight": 4.95,
     "makingCharges": 60,
     "discount": 1.5,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -16800,7 +16806,9 @@
     "weight": 5,
     "makingCharges": 55,
     "discount": 4,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -16984,7 +16992,9 @@
     "weight": 5.7,
     "makingCharges": 55,
     "discount": 6,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -17471,7 +17481,9 @@
     "weight": 3.5,
     "makingCharges": 65,
     "discount": 4,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -17509,7 +17521,9 @@
     "weight": 4,
     "makingCharges": 60,
     "discount": 5,
-    "labels": [],
+    "labels": [
+      "New Arrival"
+    ],
     "HUID": false,
     "available": true,
     "active": true,
@@ -18154,5 +18168,78 @@
     "Lock": "",
     "price": 3090,
     "MRP": 3219
+  },
+  {
+    "id": 1151,
+    "name": "Mahakal Ring for Men in Silver Handmade Design",
+    "collection": "Mahadev Silver Rings",
+    "type": [
+      "Silver Jewellery for Men"
+    ],
+    "highlights": [
+      "Made from 925 sterling silver with a matte and polished silver contrast",
+      "Central Trishul motif above the Hindi inscription \"महाकाल\"",
+      "Octagonal face framed by beaded edges and carved side patterns",
+      "Built for everyday wear, temple visits, and festive gifting"
+    ],
+    "description": "Show your devotion to Lord Mahakal with this 925 sterling silver ring crafted for men. It features a bold Trishul symbol and the Hindi name \"महाकाल\" at the center, set against a textured silver backdrop. Intricate side carvings and beaded borders give it a classic traditional look that works well for daily styling, religious gatherings, or gifts for Shiva devotees.",
+    "images": [
+      "mahakal-silver-ring-ssj-1151-a.webp"
+    ],
+    "brandText": "Made from Premium 925 Silver for Elegant Looks",
+    "care": "SILVER_GENERAL",
+    "for": "him",
+    "metal": "silver",
+    "weight": 5,
+    "makingCharges": 55,
+    "discount": 3,
+    "labels": [
+      "New Arrival"
+    ],
+    "HUID": false,
+    "available": true,
+    "active": true,
+    "rating": 0,
+    "ratingCount": 0,
+    "Lock": "",
+    "price": 1996,
+    "MRP": 2058
+  },
+  {
+    "id": 1152,
+    "name": "Mahakal Baba Silver Ring for Men",
+    "collection": "Mahadev Silver Rings",
+    "type": [
+      "Mahashivratri",
+      "Shravan"
+    ],
+    "highlights": [
+      "Crafted in 925 silver with MAHAKAL inside the engraving",
+      "Features a Trishul emblem above the Hindi inscription \"महाकाल\"",
+      "Textured central face surrounded by fluted and beaded silver borders",
+      "Suitable for daily devotional wear, festivals, and special gifts"
+    ],
+    "description": "Carry the blessings of Mahadev with this 925 silver ring styled for men. The ring displays a sacred Tripundra design paired with the Hindi word \"महाकाल\" on a finely textured center face. Scalloped trim, beaded edges, and carved side details create a rich traditional finish suited for daily wear, festive occasions, or gifting to devotees.",
+    "images": [
+      "mahakal-ring-for-men-1152-a.webp"
+    ],
+    "brandText": "Made from Premium 925 Silver for Elegant Looks",
+    "care": "SILVER_GENERAL",
+    "for": "him",
+    "metal": "silver",
+    "weight": 5,
+    "makingCharges": 55,
+    "discount": 3,
+    "labels": [
+      "New Arrival"
+    ],
+    "HUID": false,
+    "available": true,
+    "active": true,
+    "rating": 0,
+    "ratingCount": 0,
+    "Lock": "",
+    "price": 1996,
+    "MRP": 2058
   }
 ]

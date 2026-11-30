@@ -57,24 +57,26 @@ export async function GET() {
     'product_type',
   ];
 
-  const rows = activeProducts.map((product) => {
-    const primaryImage = product.images?.[0];
+  const rows = activeProducts
+    .filter((p) => p.id == -1)
+    .map((product) => {
+      const primaryImage = product.images?.[0];
 
-    return [
-      product.id,
-      product.name,
-      cleanDescription(product),
-      getAvailability(product),
-      'new',
-      `${product.price ?? 0} INR`,
-      getProductUrl(product),
-      primaryImage ? getImageUrl(primaryImage) : '',
-      product.brandText,
-      product.collection,
-    ]
-      .map(csvEscape)
-      .join(',');
-  });
+      return [
+        product.id,
+        product.name,
+        cleanDescription(product),
+        getAvailability(product),
+        'new',
+        `${product.price ?? 0} INR`,
+        getProductUrl(product),
+        primaryImage ? getImageUrl(primaryImage) : '',
+        product.brandText,
+        product.collection,
+      ]
+        .map(csvEscape)
+        .join(',');
+    });
 
   const csv = [headers.join(','), ...rows].join('\r\n');
 

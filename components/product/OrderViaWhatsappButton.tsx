@@ -1,5 +1,8 @@
-import { WhatsappIcon } from "@/components/common/BrandIcons";
-import type { Product } from "@/types/catalog";
+'use client';
+import { WhatsappIcon } from '@/components/common/BrandIcons';
+import { trackEvent } from '@/utils/analytics';
+import type { Product } from '@/types/catalog';
+import type { MouseEvent } from 'react';
 
 interface OrderViaWhatsappButtonProps {
   product: Product;
@@ -9,15 +12,16 @@ interface OrderViaWhatsappButtonProps {
 
 export default function OrderViaWhatsappButton({
   product,
-  title = "Order via WhatsApp",
-  className = "",
+  title = 'Order via WhatsApp',
+  className = '',
 }: OrderViaWhatsappButtonProps) {
   const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP;
+
   if (!rawWhatsApp) return null;
-  const sanitizedWhatsApp = rawWhatsApp.replace(/[^0-9]/g, "");
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_BASE_URL || "https://sapnashrijewellers.in"
-  ).replace(/\/+$/, "");
+
+  const sanitizedWhatsApp = rawWhatsApp.replace(/[^0-9]/g, '');
+
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://sapnashrijewellers.in').replace(/\/+$/, '');
 
   const productUrl = `${baseUrl}/p/${product.id}/`;
 
@@ -32,11 +36,20 @@ I would like to get more information about this jewelry piece and inquire about 
 Please share the best price and delivery time frame.
 `.trim();
 
-  const whatsappUrl = `https://wa.me/${sanitizedWhatsApp}?text=${encodeURIComponent(
-    message,
-  )}`;
+  const whatsappUrl = `https://wa.me/${sanitizedWhatsApp}?text=${encodeURIComponent(message)}`;
 
   const accessibleLabel = `Order on WhatsApp: ${product.name} (Order ${product.name} via WhatsApp enquiry)`;
+
+  const handleClick = (_event: MouseEvent<HTMLAnchorElement>) => {
+    trackEvent('OrderViaWhatsApp', {
+      button_name: 'OrderViaWhatsApp',
+      page_type: 'product',
+      item_id: product.id,
+      item_name: product.name,
+      price: product.price,
+      quantity: 1,
+    });
+  };
 
   return (
     <a
@@ -45,32 +58,15 @@ Please share the best price and delivery time frame.
       rel="noopener noreferrer"
       title={`Order ${product.name} via WhatsApp`}
       aria-label={accessibleLabel}
-      className={`
-    inline-flex items-center justify-center gap-3 px-5 py-3 rounded-2xl
-    bg-surface shadow-sm
-    hover:border-[#128C7E] hover:shadow-md hover:scale-[1.01] active:scale-95
-    transition-[transform,border-color,box-shadow] duration-150 ease-out will-change-[transform]
-    focus:outline-none focus:ring-2 focus:ring-[#128C7E] focus:ring-offset-2 focus:ring-offset-background
-    ${className}
-  `}
+      onClick={handleClick}
+      className={`bg-surface focus:ring-offset-background inline-flex items-center justify-center gap-3 rounded-2xl px-5 py-3 shadow-sm transition-[transform,border-color,box-shadow] duration-150 ease-out will-change-[transform] hover:scale-[1.01] hover:border-[#128C7E] hover:shadow-md focus:ring-2 focus:ring-[#128C7E] focus:ring-offset-2 focus:outline-none active:scale-95 ${className} `}
     >
-      {/* WhatsApp Brand Icon: Darker teal-green in light mode, vibrant green in dark mode */}
-      <WhatsappIcon
-        className="w-7 h-7 sm:w-8 sm:h-8 text-[#128C7E] shrink-0"
-        aria-hidden="true"
-      />
+      <WhatsappIcon className="h-7 w-7 shrink-0 text-[#128C7E] sm:h-8 sm:w-8" aria-hidden="true" />
 
-      {/* Label Container */}
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-semibold text-foreground text-sm sm:text-base">
-          {title}
-        </span>
-        {/* 
-      WCAG AA Passing Subtext:
-      - Light mode: emerald-700 / #047857 (>4.5:1 on white / light gray)
-      - Dark mode: emerald-400 / #34d399 (>4.5:1 on black / dark surface)
-    */}
-        <span className="text-[11px] sm:text-xs text-emerald-700 font-medium">
+        <span className="text-foreground text-sm font-semibold sm:text-base">{title}</span>
+
+        <span className="text-[11px] font-medium text-emerald-700 sm:text-xs">
           Click for offers &amp; instant assistance
         </span>
       </div>
