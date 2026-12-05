@@ -1,8 +1,8 @@
 'use client';
 import { WhatsappIcon } from '@/components/common/BrandIcons';
-import { trackEvent } from '@/utils/analytics';
 import type { Product } from '@/types/catalog';
 import type { MouseEvent } from 'react';
+import { trackEvent } from '@/utils/analytics';
 
 interface OrderViaWhatsappButtonProps {
   product: Product;
